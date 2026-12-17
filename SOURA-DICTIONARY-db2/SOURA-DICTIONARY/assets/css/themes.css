@@ -1,0 +1,379 @@
+
+/* =========================================================
+   SOURA DICTIONARY
+   File: themes.css
+   Purpose: Global color themes and appearance settings
+   ========================================================= */
+
+/* ---------- 1. Default theme: Forest Green ---------- */
+
+:root,
+[data-theme="forest"] {
+    color-scheme: light;
+
+    --sd-primary: #2E7D32;
+    --sd-primary-dark: #205B25;
+    --sd-secondary: #795548;
+    --sd-accent: #F9A825;
+
+    --sd-background: #FFF8E7;
+    --sd-surface: #FFFFFF;
+    --sd-surface-alt: #F1F6EF;
+
+    --sd-text: #263326;
+    --sd-text-muted: #667366;
+    --sd-border: #DCE5D9;
+
+    --sd-success: #278044;
+    --sd-warning: #A96C08;
+    --sd-danger: #B3261E;
+    --sd-info: #1769AA;
+
+    --sd-shadow: 0 8px 28px rgba(28, 55, 29, 0.09);
+    --sd-radius: 14px;
+
+    --sd-green: var(--sd-primary);
+    --sd-brown: var(--sd-secondary);
+}
+
+
+/* ---------- 2. Royal Gold ---------- */
+
+[data-theme="royal"] {
+    color-scheme: light;
+
+    --sd-primary: #5C4212;
+    --sd-primary-dark: #392909;
+    --sd-secondary: #795548;
+    --sd-accent: #E8B63D;
+
+    --sd-background: #FFF9E9;
+    --sd-surface: #FFFFFF;
+    --sd-surface-alt: #F7F0DC;
+
+    --sd-text: #302713;
+    --sd-text-muted: #776B51;
+    --sd-border: #E9DDBE;
+
+    --sd-success: #287A46;
+    --sd-warning: #A96C08;
+    --sd-danger: #B3261E;
+    --sd-info: #1769AA;
+
+    --sd-shadow: 0 8px 28px rgba(74, 52, 12, 0.1);
+    --sd-radius: 14px;
+
+    --sd-green: var(--sd-primary);
+    --sd-brown: var(--sd-secondary);
+}
+
+
+/* ---------- 3. Light theme ---------- */
+
+[data-theme="light"] {
+    color-scheme: light;
+
+    --sd-primary: #286C37;
+    --sd-primary-dark: #1D5129;
+    --sd-secondary: #6B5145;
+    --sd-accent: #E7A91B;
+
+    --sd-background: #FFFFFF;
+    --sd-surface: #FFFFFF;
+    --sd-surface-alt: #F4F6F4;
+
+    --sd-text: #202820;
+    --sd-text-muted: #687168;
+    --sd-border: #E1E5E1;
+
+    --sd-success: #278044;
+    --sd-warning: #A96C08;
+    --sd-danger: #B3261E;
+    --sd-info: #1769AA;
+
+    --sd-shadow: 0 6px 24px rgba(0, 0, 0, 0.06);
+    --sd-radius: 14px;
+
+    --sd-green: var(--sd-primary);
+    --sd-brown: var(--sd-secondary);
+}
+
+
+/* ---------- 4. Dark theme ---------- */
+
+[data-theme="dark"] {
+    color-scheme: dark;
+
+    --sd-primary: #78C982;
+    --sd-primary-dark: #9ADD9F;
+    --sd-secondary: #C3A18F;
+    --sd-accent: #FFD166;
+
+    --sd-background: #111813;
+    --sd-surface: #1B261E;
+    --sd-surface-alt: #253329;
+
+    --sd-text: #F0F5F0;
+    --sd-text-muted: #B0BDB1;
+    --sd-border: #3A4A3C;
+
+    --sd-success: #80D69A;
+    --sd-warning: #FFD166;
+    --sd-danger: #FF8A80;
+    --sd-info: #82C7FF;
+
+    --sd-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
+    --sd-radius: 14px;
+
+    --sd-green: var(--sd-primary);
+    --sd-brown: var(--sd-secondary);
+}
+
+
+/* ---------- 5. Ocean Blue ---------- */
+
+[data-theme="ocean"] {
+    color-scheme: light;
+
+    --sd-primary: #176B87;
+    --sd-primary-dark: #104D63;
+    --sd-secondary: #496B79;
+    --sd-accent: #F4B942;
+
+    --sd-background: #F0F8FB;
+    --sd-surface: #FFFFFF;
+    --sd-surface-alt: #E7F3F7;
+
+    --sd-text: #18323B;
+    --sd-text-muted: #607780;
+    --sd-border: #D1E4EA;
+
+    --sd-success: #278044;
+    --sd-warning: #A96C08;
+    --sd-danger: #B3261E;
+    --sd-info: #1769AA;
+
+    --sd-shadow: 0 8px 28px rgba(23, 107, 135, 0.09);
+    --sd-radius: 14px;
+
+    --sd-green: var(--sd-primary);
+    --sd-brown: var(--sd-secondary);
+}
+
+
+/* ---------- 6. Purple theme ---------- */
+
+[data-theme="purple"] {
+    color-scheme: light;
+
+    --sd-primary: #6941A5;
+    --sd-primary-dark: #4D2C7E;
+    --sd-secondary: #765C80;
+    --sd-accent: #E6B94A;
+
+    --sd-background: #F8F4FC;
+    --sd-surface: #FFFFFF;
+    --sd-surface-alt: #F0EAF7;
+
+    --sd-text: #30243D;
+    --sd-text-muted: #756A80;
+    --sd-border: #E2D8EE;
+
+    --sd-success: #278044;
+    --sd-warning: #A96C08;
+    --sd-danger: #B3261E;
+    --sd-info: #1769AA;
+
+    --sd-shadow: 0 8px 28px rgba(74, 43, 110, 0.09);
+    --sd-radius: 14px;
+
+    --sd-green: var(--sd-primary);
+    --sd-brown: var(--sd-secondary);
+}
+
+
+/* ---------- 7. Rose theme ---------- */
+
+[data-theme="rose"] {
+    color-scheme: light;
+
+    --sd-primary: #A33D59;
+    --sd-primary-dark: #792B42;
+    --sd-secondary: #76515B;
+    --sd-accent: #E9B94E;
+
+    --sd-background: #FFF5F7;
+    --sd-surface: #FFFFFF;
+    --sd-surface-alt: #FBE9EE;
+
+    --sd-text: #3B2630;
+    --sd-text-muted: #806C73;
+    --sd-border: #EED8DF;
+
+    --sd-success: #278044;
+    --sd-warning: #A96C08;
+    --sd-danger: #B3261E;
+    --sd-info: #1769AA;
+
+    --sd-shadow: 0 8px 28px rgba(126, 42, 68, 0.09);
+    --sd-radius: 14px;
+
+    --sd-green: var(--sd-primary);
+    --sd-brown: var(--sd-secondary);
+}
+
+
+/* ---------- 8. Theme-aware global elements ---------- */
+
+html {
+    background: var(--sd-background);
+    color: var(--sd-text);
+}
+
+body {
+    background-color: var(--sd-background);
+    color: var(--sd-text);
+}
+
+.theme-surface {
+    background: var(--sd-surface);
+    color: var(--sd-text);
+}
+
+.theme-surface-alt {
+    background: var(--sd-surface-alt);
+    color: var(--sd-text);
+}
+
+.theme-text {
+    color: var(--sd-text);
+}
+
+.theme-muted {
+    color: var(--sd-text-muted);
+}
+
+.theme-border {
+    border-color: var(--sd-border);
+}
+
+.theme-primary {
+    background: var(--sd-primary);
+    color: #fff;
+}
+
+.theme-accent {
+    background: var(--sd-accent);
+    color: #202020;
+}
+
+
+/* ---------- 9. Theme-aware form controls ---------- */
+
+[data-theme] input,
+[data-theme] textarea,
+[data-theme] select {
+    background-color: var(--sd-surface);
+    color: var(--sd-text);
+    border-color: var(--sd-border);
+}
+
+[data-theme] input::placeholder,
+[data-theme] textarea::placeholder {
+    color: var(--sd-text-muted);
+    opacity: 1;
+}
+
+[data-theme] input:focus,
+[data-theme] textarea:focus,
+[data-theme] select:focus {
+    outline-color: var(--sd-primary);
+}
+
+
+/* ---------- 10. Theme-aware cards ---------- */
+
+[data-theme] .card,
+[data-theme] .search-panel {
+    background-color: var(--sd-surface);
+    color: var(--sd-text);
+    border-color: var(--sd-border);
+    box-shadow: var(--sd-shadow);
+}
+
+[data-theme] .card-title {
+    color: var(--sd-primary);
+}
+
+[data-theme] .card-description {
+    color: var(--sd-text-muted);
+}
+
+
+/* ---------- 11. Theme-aware buttons ---------- */
+
+[data-theme] .btn-primary {
+    background: var(--sd-primary);
+    color: #fff;
+}
+
+[data-theme="dark"] .btn-primary {
+    color: #102014;
+}
+
+[data-theme] .btn-primary:hover {
+    background: var(--sd-primary-dark);
+}
+
+[data-theme] .btn-outline {
+    color: var(--sd-primary);
+    border-color: var(--sd-primary);
+}
+
+
+/* ---------- 12. Theme-aware alerts ---------- */
+
+[data-theme] .alert-info {
+    border-color: var(--sd-border);
+}
+
+[data-theme] .alert-success {
+    border-color: var(--sd-border);
+}
+
+[data-theme] .alert-warning {
+    border-color: var(--sd-border);
+}
+
+[data-theme] .alert-error {
+    border-color: var(--sd-border);
+}
+
+
+/* ---------- 13. Theme transition ---------- */
+
+html,
+body,
+.card,
+.search-panel,
+.btn,
+.form-control {
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+
+/* ---------- 14. Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    html,
+    body,
+    .card,
+    .search-panel,
+    .btn,
+    .form-control {
+        transition: none;
+    }
+}
