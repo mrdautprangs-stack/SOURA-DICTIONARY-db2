@@ -1,0 +1,479 @@
+
+/* =====================================================
+   SOURA DICTIONARY
+   RESPONSIVE DESIGN SYSTEM
+   File: assets/css/responsive.css
+   Version: 1.0.0
+===================================================== */
+
+
+/* =====================================================
+   1. SMALL MOBILE DEVICES
+   Maximum width: 360px
+===================================================== */
+
+@media (max-width: 360px) {
+
+  .container {
+    width: calc(100% - 24px);
+  }
+
+  .navbar {
+    gap: 8px;
+  }
+
+  .brand {
+    gap: 7px;
+  }
+
+  .brand-logo {
+    width: 38px;
+    height: 38px;
+    font-size: 19px;
+  }
+
+  .brand-name {
+    font-size: .78rem;
+  }
+
+  .brand-subtitle {
+    font-size: .53rem;
+    letter-spacing: .3px;
+  }
+
+  .hero {
+    padding: 45px 0 65px;
+  }
+
+  .hero h1 {
+    font-size: 2.2rem;
+    letter-spacing: -.8px;
+  }
+
+  .hero-description {
+    font-size: .88rem;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .script-card {
+    max-width: 225px;
+    border-radius: 25px;
+  }
+
+  .search-card {
+    padding: 15px;
+  }
+
+  .language-tabs {
+    width: 100%;
+  }
+
+  .language-tab {
+    flex: 1;
+    padding: 8px 5px;
+    font-size: .73rem;
+  }
+
+  .search-button {
+    width: 100%;
+  }
+
+  .section {
+    padding: 55px 0;
+  }
+
+  .feature-card {
+    padding: 22px;
+  }
+
+  .about-panel {
+    padding: 25px;
+  }
+
+  .cta {
+    padding: 40px 18px;
+  }
+
+}
+
+
+/* =====================================================
+   2. MOBILE DEVICES
+   Maximum width: 480px
+===================================================== */
+
+@media (max-width: 480px) {
+
+  html {
+    scroll-padding-top: 75px;
+  }
+
+  .container {
+    width: calc(100% - 30px);
+  }
+
+  .navbar {
+    min-height: 65px;
+  }
+
+  .menu-toggle {
+    min-width: 42px;
+    min-height: 42px;
+  }
+
+  .nav-links {
+    top: 65px;
+  }
+
+  .hero-grid {
+    gap: 35px;
+  }
+
+  .hero-art {
+    min-height: auto;
+  }
+
+  .script-card {
+    width: 100%;
+    max-width: 270px;
+  }
+
+  .search-section {
+    margin-top: -25px;
+  }
+
+  .search-top h2 {
+    font-size: 1.12rem;
+  }
+
+  .search-form {
+    gap: 6px;
+  }
+
+  .search-form input {
+    font-size: .9rem;
+  }
+
+  .features-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .feature-card {
+    padding: 23px;
+  }
+
+  .language-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .language-card {
+    padding: 25px 18px;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .about-panel {
+    min-height: 250px;
+  }
+
+  .about-content h2 {
+    font-size: 1.9rem;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .footer-grid > div:first-child {
+    grid-column: auto;
+  }
+
+  .footer {
+    margin-top: 60px;
+    padding-top: 42px;
+  }
+
+}
+
+
+/* =====================================================
+   3. LARGE MOBILE / SMALL TABLETS
+   Minimum width: 481px
+   Maximum width: 720px
+===================================================== */
+
+@media (min-width: 481px) and (max-width: 720px) {
+
+  .container {
+    width: calc(100% - 40px);
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .hero-description {
+    margin-inline: auto;
+  }
+
+  .hero-actions {
+    justify-content: center;
+  }
+
+  .hero-art {
+    min-height: 280px;
+  }
+
+  .script-card {
+    max-width: 280px;
+  }
+
+  .features-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .language-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .language-card {
+    padding: 22px 12px;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-grid > div:first-child {
+    grid-column: 1 / -1;
+  }
+
+}
+
+
+/* =====================================================
+   4. TABLETS
+   Minimum width: 721px
+   Maximum width: 900px
+===================================================== */
+
+@media (min-width: 721px) and (max-width: 900px) {
+
+  .container {
+    width: calc(100% - 50px);
+  }
+
+  .navbar {
+    gap: 15px;
+  }
+
+  .nav-links {
+    gap: 12px;
+  }
+
+  .nav-links a {
+    font-size: .77rem;
+  }
+
+  .brand-name {
+    font-size: .88rem;
+  }
+
+  .nav-actions .btn {
+    padding-inline: 12px;
+    font-size: .78rem;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1.1fr .9fr;
+    gap: 25px;
+  }
+
+  .hero h1 {
+    font-size: 3.3rem;
+  }
+
+  .script-card {
+    max-width: 290px;
+  }
+
+  .features-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .language-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .about-grid {
+    gap: 30px;
+  }
+
+  .footer-grid {
+    gap: 25px;
+  }
+
+}
+
+
+/* =====================================================
+   5. LAPTOPS AND SMALL DESKTOPS
+   Minimum width: 901px
+   Maximum width: 1200px
+===================================================== */
+
+@media (min-width: 901px) and (max-width: 1200px) {
+
+  .container {
+    width: calc(100% - 60px);
+  }
+
+  .hero-grid {
+    gap: 35px;
+  }
+
+  .hero h1 {
+    font-size: clamp(3rem, 5vw, 4rem);
+  }
+
+  .features-grid {
+    gap: 18px;
+  }
+
+}
+
+
+/* =====================================================
+   6. LARGE DESKTOPS
+   Minimum width: 1201px
+===================================================== */
+
+@media (min-width: 1201px) {
+
+  .container {
+    width: min(
+      calc(100% - 80px),
+      1160px
+    );
+  }
+
+  .section {
+    padding-top: 96px;
+    padding-bottom: 96px;
+  }
+
+}
+
+
+/* =====================================================
+   7. ULTRA-WIDE DISPLAYS
+   Minimum width: 1600px
+===================================================== */
+
+@media (min-width: 1600px) {
+
+  :root {
+    --sd-container: 1280px;
+  }
+
+  .hero {
+    padding-top: 110px;
+    padding-bottom: 115px;
+  }
+
+  .hero h1 {
+    font-size: 5rem;
+  }
+
+}
+
+
+/* =====================================================
+   8. LANDSCAPE MOBILE
+===================================================== */
+
+@media (max-height: 500px) and (orientation: landscape)
+       and (max-width: 950px) {
+
+  .hero {
+    padding-top: 35px;
+    padding-bottom: 45px;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .hero h1 {
+    font-size: 2.3rem;
+  }
+
+  .hero-art {
+    min-height: 220px;
+  }
+
+  .script-card {
+    max-width: 210px;
+  }
+
+}
+
+
+/* =====================================================
+   9. TOUCH DEVICES
+===================================================== */
+
+@media (hover: none) and (pointer: coarse) {
+
+  .btn,
+  .language-tab,
+  .menu-toggle,
+  .search-button {
+    min-height: 44px;
+  }
+
+  .feature-card:hover {
+    transform: none;
+  }
+
+}
+
+
+/* =====================================================
+   10. REDUCED MOTION
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+
+}
