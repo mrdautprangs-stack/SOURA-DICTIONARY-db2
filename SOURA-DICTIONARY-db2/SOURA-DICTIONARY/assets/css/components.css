@@ -1,0 +1,606 @@
+
+/* =========================================================
+   SOURA DICTIONARY
+   File: components.css
+   Purpose: Reusable UI components
+   ========================================================= */
+
+/* ---------- 1. Buttons ---------- */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    min-height: 44px;
+    padding: 0.75rem 1.25rem;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn:focus-visible {
+    outline: 3px solid var(--sd-gold, #F9A825);
+    outline-offset: 3px;
+}
+
+.btn-primary {
+    background: var(--sd-green, #2E7D32);
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background: #205B25;
+}
+
+.btn-secondary {
+    background: var(--sd-brown, #795548);
+    color: #fff;
+}
+
+.btn-secondary:hover {
+    background: #604236;
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--sd-green, #2E7D32);
+    border-color: currentColor;
+}
+
+.btn-outline:hover {
+    background: var(--sd-green, #2E7D32);
+    color: #fff;
+}
+
+.btn-gold {
+    background: var(--sd-gold, #F9A825);
+    color: #202020;
+}
+
+.btn-gold:hover {
+    background: #E69A12;
+}
+
+.btn-block {
+    width: 100%;
+}
+
+.btn-small {
+    min-height: 36px;
+    padding: 0.5rem 0.85rem;
+    font-size: 0.875rem;
+}
+
+.btn-large {
+    min-height: 52px;
+    padding: 0.9rem 1.6rem;
+    font-size: 1.05rem;
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+
+/* ---------- 2. Navigation ---------- */
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    color: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.nav-links a:hover,
+.nav-links a[aria-current="page"] {
+    color: var(--sd-gold, #F9A825);
+}
+
+.menu-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    border: 1px solid currentColor;
+    border-radius: 8px;
+    background: transparent;
+    color: inherit;
+    font-size: 1.3rem;
+    cursor: pointer;
+}
+
+.dropdown {
+    position: relative;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    z-index: 100;
+    min-width: 190px;
+    padding: 0.5rem;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    border-radius: 10px;
+    background: #fff;
+    color: #222;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+.dropdown-menu a {
+    display: block;
+    padding: 0.65rem 0.8rem;
+    border-radius: 6px;
+}
+
+.dropdown-menu a:hover {
+    background: #f2f5f1;
+    color: var(--sd-green, #2E7D32);
+}
+
+
+/* ---------- 3. Search components ---------- */
+
+.search-panel {
+    width: 100%;
+    padding: 1.25rem;
+    border: 1px solid rgba(46, 125, 50, 0.16);
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.06);
+}
+
+.search-form {
+    display: flex;
+    align-items: stretch;
+    gap: 0.65rem;
+    width: 100%;
+}
+
+.search-input {
+    flex: 1;
+    min-width: 0;
+    min-height: 48px;
+    padding: 0.8rem 1rem;
+    border: 1px solid #cbd5cb;
+    border-radius: 10px;
+    background: #fff;
+    color: #202820;
+    font: inherit;
+}
+
+.search-input:focus {
+    border-color: var(--sd-green, #2E7D32);
+    outline: 3px solid rgba(46, 125, 50, 0.14);
+}
+
+.search-input::placeholder {
+    color: #7b857b;
+    opacity: 1;
+}
+
+.search-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.search-clear {
+    min-width: 44px;
+    min-height: 44px;
+    border: 0;
+    border-radius: 8px;
+    background: #edf1ed;
+    color: #344034;
+    cursor: pointer;
+}
+
+.search-clear:hover {
+    background: #dfe8df;
+}
+
+
+/* ---------- 4. Language selector ---------- */
+
+.language-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.language-tab {
+    min-height: 40px;
+    padding: 0.55rem 1rem;
+    border: 1px solid #d5ded5;
+    border-radius: 999px;
+    background: #fff;
+    color: #334033;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.language-tab:hover {
+    border-color: var(--sd-green, #2E7D32);
+}
+
+.language-tab.active,
+.language-tab[aria-selected="true"] {
+    border-color: var(--sd-green, #2E7D32);
+    background: var(--sd-green, #2E7D32);
+    color: #fff;
+}
+
+
+/* ---------- 5. Cards ---------- */
+
+.card {
+    padding: 1.25rem;
+    border: 1px solid #e2e9e2;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.045);
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(46, 125, 50, 0.3);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.08);
+}
+
+.card-title {
+    margin: 0 0 0.6rem;
+    color: var(--sd-green, #2E7D32);
+    font-size: 1.15rem;
+    font-weight: 750;
+}
+
+.card-description {
+    margin: 0;
+    color: #586358;
+    line-height: 1.7;
+}
+
+.card-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 0.8rem;
+    border-radius: 12px;
+    background: #edf5ed;
+    color: var(--sd-green, #2E7D32);
+    font-size: 1.5rem;
+}
+
+
+/* ---------- 6. Badges and labels ---------- */
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.3rem 0.65rem;
+    border-radius: 999px;
+    background: #edf5ed;
+    color: #245d28;
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.badge-gold {
+    background: #fff4d8;
+    color: #79520a;
+}
+
+.badge-brown {
+    background: #f1e8e3;
+    color: #654638;
+}
+
+.badge-neutral {
+    background: #edf0ed;
+    color: #485148;
+}
+
+
+/* ---------- 7. Forms ---------- */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    margin-bottom: 1rem;
+}
+
+.form-label {
+    color: #293629;
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.form-control {
+    width: 100%;
+    min-height: 46px;
+    padding: 0.75rem 0.9rem;
+    border: 1px solid #cbd5cb;
+    border-radius: 9px;
+    background: #fff;
+    color: #202820;
+    font: inherit;
+}
+
+.form-control:focus {
+    border-color: var(--sd-green, #2E7D32);
+    outline: 3px solid rgba(46, 125, 50, 0.14);
+}
+
+.form-control:disabled {
+    background: #f0f2f0;
+    cursor: not-allowed;
+}
+
+.form-help {
+    color: #657065;
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+.form-error {
+    color: #b3261e;
+    font-size: 0.875rem;
+}
+
+.form-required {
+    color: #b3261e;
+}
+
+
+/* ---------- 8. Alerts and notifications ---------- */
+
+.alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    padding: 0.9rem 1rem;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    line-height: 1.6;
+}
+
+.alert-info {
+    border-color: #b9d8ef;
+    background: #edf7ff;
+    color: #164c70;
+}
+
+.alert-success {
+    border-color: #b9dfc0;
+    background: #edf8ef;
+    color: #225d2c;
+}
+
+.alert-warning {
+    border-color: #f0d69a;
+    background: #fff8e7;
+    color: #79520a;
+}
+
+.alert-error {
+    border-color: #efc0bd;
+    background: #fff0ef;
+    color: #8c211b;
+}
+
+
+/* ---------- 9. Dictionary word display ---------- */
+
+.word-entry {
+    padding: 1rem;
+    border-bottom: 1px solid #e6ebe6;
+}
+
+.word-entry:last-child {
+    border-bottom: 0;
+}
+
+.word-script {
+    margin: 0 0 0.45rem;
+    color: var(--sd-green, #2E7D32);
+    font-size: 1.7rem;
+    font-weight: 700;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.word-translation {
+    margin: 0.25rem 0;
+    color: #344034;
+    line-height: 1.6;
+}
+
+.word-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.7rem;
+    color: #657065;
+    font-size: 0.82rem;
+}
+
+
+/* ---------- 10. Loading indicators ---------- */
+
+.spinner {
+    display: inline-block;
+    width: 22px;
+    height: 22px;
+    border: 3px solid rgba(46, 125, 50, 0.2);
+    border-top-color: var(--sd-green, #2E7D32);
+    border-radius: 50%;
+    animation: sd-spin 0.8s linear infinite;
+}
+
+.loading-state {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 1.5rem;
+    color: #586358;
+    text-align: center;
+}
+
+@keyframes sd-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* ---------- 11. Empty states ---------- */
+
+.empty-state {
+    padding: 2rem 1rem;
+    text-align: center;
+    color: #657065;
+}
+
+.empty-state-title {
+    margin: 0 0 0.5rem;
+    color: #344034;
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.empty-state-description {
+    max-width: 520px;
+    margin: 0 auto;
+    line-height: 1.7;
+}
+
+
+/* ---------- 12. Utility components ---------- */
+
+.divider {
+    width: 100%;
+    height: 1px;
+    margin: 1rem 0;
+    border: 0;
+    background: #e2e9e2;
+}
+
+.visually-hidden {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-muted {
+    color: #657065;
+}
+
+.w-full {
+    width: 100%;
+}
+
+.mt-1 {
+    margin-top: 0.5rem;
+}
+
+.mt-2 {
+    margin-top: 1rem;
+}
+
+.mt-3 {
+    margin-top: 1.5rem;
+}
+
+.mb-1 {
+    margin-bottom: 0.5rem;
+}
+
+.mb-2 {
+    margin-bottom: 1rem;
+}
+
+
+/* ---------- 13. Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    .btn,
+    .card,
+    .language-tab,
+    .nav-links a {
+        transition: none;
+    }
+
+    .btn:hover,
+    .card:hover {
+        transform: none;
+    }
+
+    .spinner {
+        animation-duration: 1.8s;
+    }
+}
