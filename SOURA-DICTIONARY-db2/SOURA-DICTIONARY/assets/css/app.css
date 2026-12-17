@@ -1,0 +1,673 @@
+
+/* =====================================================
+   SOURA DICTIONARY
+   Main Application Stylesheet
+   File: assets/css/app.css
+   Version: 1.0.0
+===================================================== */
+
+
+/* 1. DESIGN TOKENS */
+
+:root {
+  /* Brand colors */
+  --sd-green: #173D2B;
+  --sd-green-dark: #102D20;
+  --sd-green-light: #2E7D52;
+
+  --sd-gold: #D9AA43;
+  --sd-gold-light: #F9E8B7;
+
+  --sd-cream: #FFF9ED;
+  --sd-white: #FFFFFF;
+
+  /* Text colors */
+  --sd-ink: #203128;
+  --sd-muted: #718078;
+  --sd-text-light: #FFFFFF;
+
+  /* Surfaces */
+  --sd-surface: #F5F8F3;
+  --sd-surface-green: #F0F5EC;
+  --sd-border: #E8EDE7;
+
+  /* Typography */
+  --sd-font-primary:
+    Inter, "Segoe UI", Roboto, Arial, sans-serif;
+
+  --sd-font-soura:
+    "Noto Sans Sora", "Noto Sans", sans-serif;
+
+  /* Layout */
+  --sd-container: 1160px;
+
+  --sd-radius-sm: 9px;
+  --sd-radius-md: 15px;
+  --sd-radius-lg: 20px;
+  --sd-radius-xl: 25px;
+
+  /* Shadows */
+  --sd-shadow-sm:
+    0 4px 15px rgba(23, 61, 43, .05);
+
+  --sd-shadow:
+    0 12px 35px rgba(23, 61, 43, .09);
+
+  --sd-shadow-lg:
+    0 20px 55px rgba(23, 61, 43, .13);
+
+  /* Transitions */
+  --sd-transition:
+    .2s ease;
+
+  --sd-transition-slow:
+    .3s ease;
+}
+
+
+/* 2. RESET */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+
+  font-family: var(--sd-font-primary);
+
+  color: var(--sd-ink);
+
+  background: var(--sd-cream);
+
+  line-height: 1.6;
+
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+picture,
+video,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+textarea {
+  min-width: 0;
+}
+
+ul,
+ol {
+  list-style-position: outside;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+
+/* 3. ACCESSIBILITY */
+
+:focus-visible {
+  outline: 3px solid var(--sd-gold);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--sd-gold-light);
+  color: var(--sd-green-dark);
+}
+
+
+/* 4. TYPOGRAPHY */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--sd-green);
+  line-height: 1.25;
+  font-weight: 750;
+}
+
+p {
+  overflow-wrap: break-word;
+}
+
+.text-muted {
+  color: var(--sd-muted);
+}
+
+.text-primary {
+  color: var(--sd-green);
+}
+
+.text-gold {
+  color: var(--sd-gold);
+}
+
+
+/* 5. MAIN LAYOUT */
+
+.container {
+  width: min(
+    100% - 40px,
+    var(--sd-container)
+  );
+
+  margin-inline: auto;
+}
+
+.section {
+  padding: 88px 0;
+}
+
+.section-heading {
+  max-width: 650px;
+
+  margin: 0 auto 42px;
+
+  text-align: center;
+}
+
+.section-heading h2 {
+  font-size: clamp(1.8rem, 4vw, 2.7rem);
+
+  line-height: 1.2;
+
+  color: var(--sd-green);
+
+  margin-bottom: 14px;
+}
+
+.section-heading p {
+  color: var(--sd-muted);
+}
+
+.eyebrow {
+  display: inline-block;
+
+  color: var(--sd-green-light);
+
+  font-size: .76rem;
+
+  font-weight: 800;
+
+  letter-spacing: 2px;
+
+  text-transform: uppercase;
+
+  margin-bottom: 12px;
+}
+
+
+/* 6. HERO SECTION */
+
+.hero {
+  position: relative;
+
+  overflow: hidden;
+
+  padding: 82px 0 88px;
+
+  color: var(--sd-white);
+
+  background:
+    radial-gradient(
+      circle at 85% 15%,
+      rgba(217, 170, 67, .19),
+      transparent 30%
+    ),
+    linear-gradient(
+      135deg,
+      var(--sd-green),
+      var(--sd-green-dark)
+    );
+}
+
+.hero::before {
+  content: "";
+
+  position: absolute;
+
+  width: 400px;
+  height: 400px;
+
+  border: 1px solid rgba(255,255,255,.09);
+
+  border-radius: 50%;
+
+  right: -140px;
+  bottom: -230px;
+
+  pointer-events: none;
+}
+
+.hero-grid {
+  position: relative;
+
+  display: grid;
+
+  grid-template-columns: 1.15fr .85fr;
+
+  gap: 55px;
+
+  align-items: center;
+}
+
+.hero-tag {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 9px;
+
+  padding: 8px 13px;
+
+  color: var(--sd-gold-light);
+
+  background: rgba(255,255,255,.09);
+
+  border: 1px solid rgba(255,255,255,.13);
+
+  border-radius: 50px;
+
+  font-size: .78rem;
+
+  font-weight: 700;
+
+  margin-bottom: 24px;
+}
+
+.hero h1 {
+  color: var(--sd-white);
+
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+
+  line-height: 1.08;
+
+  letter-spacing: -2px;
+
+  margin-bottom: 22px;
+}
+
+.hero h1 span {
+  color: var(--sd-gold);
+}
+
+.hero-description {
+  color: rgba(255,255,255,.77);
+
+  max-width: 570px;
+
+  font-size: 1.02rem;
+
+  margin-bottom: 29px;
+}
+
+.hero-actions {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 12px;
+}
+
+
+/* 7. HERO SCRIPT DISPLAY */
+
+.hero-art {
+  min-height: 320px;
+
+  display: grid;
+
+  place-items: center;
+
+  position: relative;
+}
+
+.script-card {
+  width: min(100%, 350px);
+
+  aspect-ratio: 1 / 1;
+
+  border-radius: 35px;
+
+  background: rgba(255,255,255,.07);
+
+  border: 1px solid rgba(255,255,255,.16);
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  text-align: center;
+
+  padding: 25px;
+
+  box-shadow: 0 25px 70px rgba(0,0,0,.15);
+
+  transform: rotate(2deg);
+}
+
+.script-symbol {
+  color: var(--sd-gold);
+
+  font-family: var(--sd-font-soura);
+
+  font-size: clamp(3rem, 8vw, 5rem);
+
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+.script-card h3 {
+  color: var(--sd-white);
+
+  margin-top: 18px;
+
+  font-size: 1.3rem;
+}
+
+.script-card p {
+  color: rgba(255,255,255,.65);
+
+  font-size: .82rem;
+
+  margin-top: 7px;
+}
+
+
+/* 8. LANGUAGE SECTION */
+
+.language-section {
+  background: var(--sd-surface-green);
+}
+
+.language-card .symbol {
+  font-family: var(--sd-font-soura);
+
+  min-height: 65px;
+
+  display: grid;
+
+  place-items: center;
+
+  font-size: 2rem;
+
+  color: var(--sd-green);
+
+  margin-bottom: 15px;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* 9. ABOUT SECTION */
+
+.about-grid {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 55px;
+
+  align-items: center;
+}
+
+.about-panel {
+  min-height: 300px;
+
+  padding: 35px;
+
+  border-radius: var(--sd-radius-xl);
+
+  background: var(--sd-green);
+
+  color: var(--sd-white);
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+
+  position: relative;
+
+  overflow: hidden;
+}
+
+.about-panel::after {
+  content: "𑃐 𑃑 𑃒";
+
+  position: absolute;
+
+  bottom: 15px;
+  right: 15px;
+
+  font-size: 2.3rem;
+
+  color: rgba(255,255,255,.12);
+}
+
+.about-panel h3 {
+  color: var(--sd-white);
+
+  font-size: 1.8rem;
+
+  margin-bottom: 13px;
+}
+
+.about-panel p {
+  color: rgba(255,255,255,.75);
+
+  max-width: 420px;
+}
+
+.about-content h2 {
+  color: var(--sd-green);
+
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+
+  line-height: 1.2;
+
+  margin-bottom: 18px;
+}
+
+.about-content p {
+  color: var(--sd-muted);
+
+  margin-bottom: 15px;
+}
+
+.about-list {
+  list-style: none;
+
+  margin: 20px 0 25px;
+}
+
+.about-list li {
+  margin: 12px 0;
+
+  color: var(--sd-ink);
+
+  font-size: .9rem;
+}
+
+.about-list li::before {
+  content: "✓";
+
+  color: var(--sd-green-light);
+
+  font-weight: 900;
+
+  margin-right: 10px;
+}
+
+
+/* 10. CALL TO ACTION */
+
+.cta {
+  padding: 65px 25px;
+
+  background:
+    linear-gradient(
+      120deg,
+      var(--sd-green),
+      #245C3B
+    );
+
+  border-radius: var(--sd-radius-xl);
+
+  text-align: center;
+
+  color: var(--sd-white);
+}
+
+.cta h2 {
+  color: var(--sd-white);
+
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+
+  margin-bottom: 12px;
+}
+
+.cta p {
+  color: rgba(255,255,255,.75);
+
+  max-width: 600px;
+
+  margin: 0 auto 24px;
+}
+
+
+/* 11. FOOTER */
+
+.footer {
+  margin-top: 85px;
+
+  background: var(--sd-green-dark);
+
+  color: var(--sd-white);
+
+  padding: 55px 0 22px;
+}
+
+.footer h3 {
+  color: var(--sd-gold);
+
+  font-size: 1rem;
+
+  margin-bottom: 17px;
+}
+
+.footer p {
+  color: rgba(255,255,255,.65);
+
+  font-size: .86rem;
+
+  max-width: 360px;
+}
+
+.footer-grid {
+  display: grid;
+
+  grid-template-columns: 1.5fr 1fr 1fr;
+
+  gap: 45px;
+
+  padding-bottom: 40px;
+}
+
+.footer-links {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 10px;
+}
+
+.footer-links a {
+  color: rgba(255,255,255,.72);
+
+  font-size: .86rem;
+
+  transition: color var(--sd-transition);
+}
+
+.footer-links a:hover {
+  color: var(--sd-gold);
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,.13);
+
+  padding-top: 20px;
+
+  text-align: center;
+
+  color: rgba(255,255,255,.52);
+
+  font-size: .78rem;
+}
+
+
+/* 12. RESPONSIVE MEDIA HELPERS */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+
+    animation-duration: .01ms !important;
+
+    transition-duration: .01ms !important;
+  }
+
+}
