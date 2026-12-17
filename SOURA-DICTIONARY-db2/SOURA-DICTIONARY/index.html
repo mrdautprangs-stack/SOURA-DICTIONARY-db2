@@ -1,0 +1,1588 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Soura Dictionary | Soura, Odia & English</title>
+
+  <meta name="description"
+    content="Explore the Soura language, search Soura Sompeng Unicode, and discover a digital dictionary for Soura, Odia and English.">
+
+  <meta name="keywords"
+    content="Soura Dictionary, Sora Language, Soura Sompeng, Soura Unicode, Odia Dictionary, Soura Language Learning">
+
+  <meta name="author" content="Soura Dictionary">
+  <meta name="theme-color" content="#173D2B">
+  <meta name="color-scheme" content="light">
+
+  <link rel="canonical" href="./">
+
+  <style>
+    /* =====================================
+       1. DESIGN SYSTEM
+    ===================================== */
+
+    :root {
+      --green: #173D2B;
+      --green-dark: #102D20;
+      --green-light: #2E7D52;
+      --gold: #D9AA43;
+      --gold-light: #F9E8B7;
+      --cream: #FFF9ED;
+      --white: #FFFFFF;
+      --ink: #203128;
+      --muted: #718078;
+      --border: #E8EDE7;
+      --surface: #F5F8F3;
+      --shadow: 0 12px 35px rgba(23, 61, 43, .09);
+      --radius: 20px;
+      --max-width: 1160px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      font-family:
+        Inter, "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+      line-height: 1.6;
+      min-width: 320px;
+    }
+
+    button, input {
+      font: inherit;
+    }
+
+    button, a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    img {
+      max-width: 100%;
+    }
+
+    .container {
+      width: min(100% - 40px, var(--max-width));
+      margin-inline: auto;
+    }
+
+    .section {
+      padding: 88px 0;
+    }
+
+    .section-heading {
+      max-width: 650px;
+      margin: 0 auto 42px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--green-light);
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(1.8rem, 4vw, 2.7rem);
+      line-height: 1.2;
+      color: var(--green);
+      margin-bottom: 14px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+    }
+
+    /* =====================================
+       2. HEADER
+    ===================================== */
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 249, 237, .96);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navbar {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      height: 45px;
+      width: 45px;
+      display: grid;
+      place-items: center;
+      background: var(--green);
+      color: var(--gold);
+      border-radius: 14px;
+      font-size: 23px;
+      font-weight: 800;
+    }
+
+    .brand-name {
+      color: var(--green);
+      font-weight: 850;
+      font-size: 1.05rem;
+      line-height: 1.2;
+    }
+
+    .brand-subtitle {
+      color: var(--muted);
+      font-size: .67rem;
+      letter-spacing: .7px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .nav-links a {
+      color: #536258;
+      font-size: .88rem;
+      font-weight: 650;
+      transition: color .2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--green-light);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      min-height: 44px;
+      padding: 0 20px;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: .88rem;
+      font-weight: 750;
+      transition: .2s ease;
+    }
+
+    .btn-primary {
+      background: var(--green);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: var(--green-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      border-color: var(--green);
+      color: var(--green);
+      background: transparent;
+    }
+
+    .btn-outline:hover {
+      background: var(--green);
+      color: white;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--border);
+      background: white;
+      color: var(--green);
+      border-radius: 12px;
+      font-size: 22px;
+    }
+
+    /* =====================================
+       3. HERO
+    ===================================== */
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 82px 0 88px;
+      background:
+        radial-gradient(
+          circle at 85% 15%,
+          rgba(217,170,67,.19),
+          transparent 30%
+        ),
+        linear-gradient(135deg, #173D2B, #102D20);
+      color: white;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: 50%;
+      right: -140px;
+      bottom: -230px;
+    }
+
+    .hero-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 55px;
+      align-items: center;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 13px;
+      color: var(--gold-light);
+      background: rgba(255,255,255,.09);
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 50px;
+      font-size: .78rem;
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      line-height: 1.08;
+      letter-spacing: -2px;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+    }
+
+    .hero-description {
+      color: rgba(255,255,255,.77);
+      max-width: 570px;
+      font-size: 1.02rem;
+      margin-bottom: 29px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero .btn-primary {
+      background: var(--gold);
+      color: var(--green-dark);
+    }
+
+    .hero .btn-outline {
+      color: white;
+      border-color: rgba(255,255,255,.4);
+    }
+
+    .hero .btn-outline:hover {
+      background: white;
+      color: var(--green);
+    }
+
+    .hero-art {
+      min-height: 320px;
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+
+    .script-card {
+      width: min(100%, 350px);
+      aspect-ratio: 1 / 1;
+      border-radius: 35px;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.16);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 25px;
+      box-shadow: 0 25px 70px rgba(0,0,0,.15);
+      transform: rotate(2deg);
+    }
+
+    .script-symbol {
+      color: var(--gold);
+      font-size: clamp(3rem, 8vw, 5rem);
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    .script-card h3 {
+      margin-top: 18px;
+      font-size: 1.3rem;
+    }
+
+    .script-card p {
+      color: rgba(255,255,255,.65);
+      font-size: .82rem;
+      margin-top: 7px;
+    }
+
+    /* =====================================
+       4. SEARCH SECTION
+    ===================================== */
+
+    .search-section {
+      position: relative;
+      margin-top: -35px;
+      z-index: 2;
+    }
+
+    .search-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 23px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .search-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 19px;
+    }
+
+    .search-top h2 {
+      color: var(--green);
+      font-size: 1.3rem;
+    }
+
+    .search-top p {
+      color: var(--muted);
+      font-size: .82rem;
+    }
+
+    .language-tabs {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .language-tab {
+      padding: 8px 15px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: white;
+      color: var(--muted);
+      font-size: .82rem;
+      font-weight: 700;
+    }
+
+    .language-tab.active {
+      color: white;
+      background: var(--green);
+      border-color: var(--green);
+    }
+
+    .search-form {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px;
+      background: var(--surface);
+      border: 1px solid #DFE8DE;
+      border-radius: 15px;
+    }
+
+    .search-icon {
+      padding-left: 12px;
+      color: var(--green);
+      font-size: 23px;
+    }
+
+    .search-form input {
+      flex: 1;
+      min-width: 0;
+      height: 48px;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--ink);
+      font-size: .98rem;
+    }
+
+    .search-form input::placeholder {
+      color: #929D95;
+    }
+
+    .search-button {
+      min-height: 47px;
+      padding: 0 24px;
+      border: none;
+      border-radius: 11px;
+      background: var(--green);
+      color: white;
+      font-weight: 750;
+    }
+
+    .search-button:hover {
+      background: var(--green-light);
+    }
+
+    .search-help {
+      color: var(--muted);
+      font-size: .78rem;
+      margin-top: 12px;
+    }
+
+    .search-message {
+      display: none;
+      margin-top: 16px;
+      padding: 13px 15px;
+      border-radius: 11px;
+      background: #F0F5EF;
+      color: var(--green);
+      font-size: .87rem;
+      overflow-wrap: anywhere;
+    }
+
+    .search-message.visible {
+      display: block;
+    }
+
+    /* =====================================
+       5. FEATURES
+    ===================================== */
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .feature-card {
+      padding: 28px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      transition: .25s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+    }
+
+    .feature-icon {
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      background: #EDF4EB;
+      color: var(--green);
+      border-radius: 15px;
+      font-size: 24px;
+      margin-bottom: 19px;
+    }
+
+    .feature-card h3 {
+      color: var(--green);
+      margin-bottom: 9px;
+      font-size: 1.08rem;
+    }
+
+    .feature-card p {
+      color: var(--muted);
+      font-size: .88rem;
+    }
+
+    /* =====================================
+       6. LANGUAGE SECTION
+    ===================================== */
+
+    .language-section {
+      background: #F0F5EC;
+    }
+
+    .language-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .language-card {
+      padding: 30px 22px;
+      background: white;
+      border-radius: 18px;
+      text-align: center;
+      border: 1px solid var(--border);
+    }
+
+    .language-card .symbol {
+      min-height: 65px;
+      display: grid;
+      place-items: center;
+      font-size: 2rem;
+      color: var(--green);
+      margin-bottom: 15px;
+      overflow-wrap: anywhere;
+    }
+
+    .language-card h3 {
+      color: var(--green);
+      margin-bottom: 7px;
+    }
+
+    .language-card p {
+      color: var(--muted);
+      font-size: .84rem;
+    }
+
+    /* =====================================
+       7. ABOUT SECTION
+    ===================================== */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 55px;
+      align-items: center;
+    }
+
+    .about-panel {
+      min-height: 300px;
+      padding: 35px;
+      border-radius: 25px;
+      background: var(--green);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-panel::after {
+      content: "𑃐 𑃑 𑃒";
+      position: absolute;
+      bottom: 15px;
+      right: 15px;
+      font-size: 2.3rem;
+      color: rgba(255,255,255,.12);
+    }
+
+    .about-panel h3 {
+      font-size: 1.8rem;
+      margin-bottom: 13px;
+    }
+
+    .about-panel p {
+      color: rgba(255,255,255,.75);
+      max-width: 420px;
+    }
+
+    .about-content h2 {
+      color: var(--green);
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      line-height: 1.2;
+      margin-bottom: 18px;
+    }
+
+    .about-content p {
+      color: var(--muted);
+      margin-bottom: 15px;
+    }
+
+    .about-list {
+      list-style: none;
+      margin: 20px 0 25px;
+    }
+
+    .about-list li {
+      margin: 12px 0;
+      color: var(--ink);
+      font-size: .9rem;
+    }
+
+    .about-list li::before {
+      content: "✓";
+      color: var(--green-light);
+      font-weight: 900;
+      margin-right: 10px;
+    }
+
+    /* =====================================
+       8. CALL TO ACTION
+    ===================================== */
+
+    .cta {
+      padding: 65px 25px;
+      background: linear-gradient(120deg, var(--green), #245C3B);
+      border-radius: 25px;
+      text-align: center;
+      color: white;
+    }
+
+    .cta h2 {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      margin-bottom: 12px;
+    }
+
+    .cta p {
+      color: rgba(255,255,255,.75);
+      max-width: 600px;
+      margin: 0 auto 24px;
+    }
+
+    .cta .btn {
+      background: var(--gold);
+      color: var(--green-dark);
+    }
+
+    /* =====================================
+       9. FOOTER
+    ===================================== */
+
+    .footer {
+      margin-top: 85px;
+      background: #102D20;
+      color: white;
+      padding: 55px 0 22px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 45px;
+      padding-bottom: 40px;
+    }
+
+    .footer h3 {
+      color: var(--gold);
+      font-size: 1rem;
+      margin-bottom: 17px;
+    }
+
+    .footer p {
+      color: rgba(255,255,255,.65);
+      font-size: .86rem;
+      max-width: 360px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-links a {
+      color: rgba(255,255,255,.72);
+      font-size: .86rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.13);
+      padding-top: 20px;
+      text-align: center;
+      color: rgba(255,255,255,.52);
+      font-size: .78rem;
+    }
+
+    /* =====================================
+       10. RESPONSIVE DESIGN
+    ===================================== */
+
+    @media (max-width: 900px) {
+      .nav-links {
+        gap: 14px;
+      }
+
+      .nav-links a {
+        font-size: .8rem;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr  .75fr;
+        gap: 25px;
+      }
+
+      .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .container {
+        width: min(100% - 30px, var(--max-width));
+      }
+
+      .navbar {
+        min-height: 68px;
+      }
+
+      .menu-toggle {
+        display: grid;
+        place-items: center;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        padding: 20px;
+        background: var(--cream);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        padding: 12px;
+        font-size: .92rem;
+      }
+
+      .nav-actions .btn {
+        display: none;
+      }
+
+      .hero {
+        padding: 60px 0 75px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-description {
+        margin-inline: auto;
+      }
+
+      .hero-actions {
+        justify-content: center;
+      }
+
+      .hero-art {
+        min-height: auto;
+      }
+
+      .script-card {
+        max-width: 260px;
+      }
+
+      .search-card {
+        padding: 20px;
+      }
+
+      .search-top {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .search-form {
+        flex-wrap: wrap;
+      }
+
+      .search-icon {
+        display: none;
+      }
+
+      .search-form input {
+        flex-basis: 100%;
+        padding: 0 10px;
+      }
+
+      .search-button {
+        width: 100%;
+      }
+
+      .language-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .footer-grid > div:first-child {
+        grid-column: 1 / -1;
+      }
+
+      .section {
+        padding: 65px 0;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .brand-name {
+        font-size: .9rem;
+      }
+
+      .brand-subtitle {
+        font-size: .59rem;
+      }
+
+      .hero h1 {
+        letter-spacing: -1px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid > div:first-child {
+        grid-column: auto;
+      }
+
+      .cta {
+        padding: 45px 20px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+
+  <header class="header">
+    <div class="container navbar">
+
+      <a class="brand" href="./" aria-label="Soura Dictionary home">
+        <div class="brand-logo">𑃐</div>
+        <div>
+          <div class="brand-name">SOURA DICTIONARY</div>
+          <div class="brand-subtitle">LANGUAGE • KNOWLEDGE • HERITAGE</div>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#dictionary">Dictionary</a>
+        <a href="#languages">Languages</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline">Login</a>
+        <a href="register.html" class="btn btn-primary">Register</a>
+
+        <button
+          class="menu-toggle"
+          id="menuToggle"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="navLinks">
+          ☰
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+
+  <main>
+
+    <!-- HERO -->
+
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+
+        <div>
+
+          <div class="hero-tag">
+            ✦ DIGITAL LANGUAGE PRESERVATION
+          </div>
+
+          <h1>
+            Discover the
+            <span>Soura</span>
+            Language.
+          </h1>
+
+          <p class="hero-description">
+            A digital platform dedicated to exploring,
+            learning and preserving the Soura language
+            through Soura Sompeng script, Odia and English.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#dictionary" class="btn btn-primary">
+              Explore Dictionary →
+            </a>
+
+            <a href="#about" class="btn btn-outline">
+              Learn More
+            </a>
+          </div>
+
+        </div>
+
+        <div class="hero-art">
+
+          <div class="script-card">
+
+            <div class="script-symbol" lang="srb">
+              𑃐 𑃑 𑃒
+            </div>
+
+            <h3>Soura Sompeng</h3>
+
+            <p>
+              Explore and preserve our written language.
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- DICTIONARY SEARCH -->
+
+    <section class="container search-section" id="dictionary">
+
+      <div class="search-card">
+
+        <div class="search-top">
+
+          <div>
+            <h2>Search the Dictionary</h2>
+            <p>Choose your search language and enter a word.</p>
+          </div>
+
+          <div class="language-tabs" role="group"
+            aria-label="Search language">
+
+            <button class="language-tab active"
+              type="button" data-language="soura">
+              Soura
+            </button>
+
+            <button class="language-tab"
+              type="button" data-language="odia">
+              Odia
+            </button>
+
+            <button class="language-tab"
+              type="button" data-language="english">
+              English
+            </button>
+
+          </div>
+
+        </div>
+
+        <form class="search-form" id="searchForm">
+
+          <span class="search-icon" aria-hidden="true">⌕</span>
+
+          <input
+            id="searchInput"
+            type="search"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Enter a Soura word..."
+            aria-label="Search dictionary"
+            required>
+
+          <button class="search-button" type="submit">
+            Search →
+          </button>
+
+        </form>
+
+        <p class="search-help" id="searchHelp">
+          You can enter Soura Sompeng Unicode directly.
+        </p>
+
+        <div
+          class="search-message"
+          id="searchMessage"
+          role="status"
+          aria-live="polite">
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- FEATURES -->
+
+    <section class="section" id="features">
+
+      <div class="container">
+
+        <div class="section-heading">
+
+          <span class="eyebrow">Our Platform</span>
+
+          <h2>One Platform, Multiple Possibilities</h2>
+
+          <p>
+            A growing digital foundation for language
+            discovery, learning and preservation.
+          </p>
+
+        </div>
+
+        <div class="features-grid">
+
+          <article class="feature-card">
+
+            <div class="feature-icon">⌕</div>
+
+            <h3>Smart Dictionary Search</h3>
+
+            <p>
+              Search using Soura Sompeng, Odia and
+              English scripts from one interface.
+            </p>
+
+          </article>
+
+          <article class="feature-card">
+
+            <div class="feature-icon">𑃐</div>
+
+            <h3>Soura Unicode Support</h3>
+
+            <p>
+              Designed to accept Soura Unicode
+              characters directly in the search field.
+            </p>
+
+          </article>
+
+          <article class="feature-card">
+
+            <div class="feature-icon">◉</div>
+
+            <h3>Language Learning</h3>
+
+            <p>
+              A foundation for learning vocabulary,
+              reading and writing.
+            </p>
+
+          </article>
+
+          <article class="feature-card">
+
+            <div class="feature-icon">⌘</div>
+
+            <h3>Digital Accessibility</h3>
+
+            <p>
+              A responsive interface designed for
+              phones, tablets and computers.
+            </p>
+
+          </article>
+
+          <article class="feature-card">
+
+            <div class="feature-icon">▤</div>
+
+            <h3>Community Contributions</h3>
+
+            <p>
+              A planned contribution system for
+              collecting and reviewing dictionary entries.
+            </p>
+
+          </article>
+
+          <article class="feature-card">
+
+            <div class="feature-icon">✧</div>
+
+            <h3>Language Preservation</h3>
+
+            <p>
+              Supporting the documentation and
+              preservation of Soura language knowledge.
+            </p>
+
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- LANGUAGES -->
+
+    <section class="section language-section" id="languages">
+
+      <div class="container">
+
+        <div class="section-heading">
+
+          <span class="eyebrow">Multilingual Experience</span>
+
+          <h2>Explore Three Writing Systems</h2>
+
+          <p>
+            The platform is designed to support
+            searches across three language options.
+          </p>
+
+        </div>
+
+        <div class="language-grid">
+
+          <article class="language-card">
+
+            <div class="symbol" lang="srb">
+              𑃐 𑃑 𑃒
+            </div>
+
+            <h3>Soura Sompeng</h3>
+
+            <p>
+              Direct Unicode script input and search.
+            </p>
+
+          </article>
+
+          <article class="language-card">
+
+            <div class="symbol" lang="or">
+              ଓଡ଼ିଆ
+            </div>
+
+            <h3>Odia</h3>
+
+            <p>
+              Search using Odia script.
+            </p>
+
+          </article>
+
+          <article class="language-card">
+
+            <div class="symbol">
+              Aa
+            </div>
+
+            <h3>English</h3>
+
+            <p>
+              Search using the English alphabet.
+            </p>
+
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ABOUT -->
+
+    <section class="section" id="about">
+
+      <div class="container about-grid">
+
+        <div class="about-panel">
+
+          <span class="eyebrow" style="color:#F9E8B7">
+            OUR PURPOSE
+          </span>
+
+          <h3>Preserve Language. Share Knowledge.</h3>
+
+          <p>
+            Building a digital space where Soura
+            language knowledge can be documented,
+            discovered and shared.
+          </p>
+
+        </div>
+
+        <div class="about-content">
+
+          <span class="eyebrow">About Soura Dictionary</span>
+
+          <h2>A Digital Home for Soura Language</h2>
+
+          <p>
+            Soura Dictionary is a digital language
+            project designed to support the discovery,
+            documentation and learning of the Soura language.
+          </p>
+
+          <p>
+            Our vision is to develop a multilingual
+            dictionary experience connecting Soura
+            Sompeng, Odia and English.
+          </p>
+
+          <ul class="about-list">
+
+            <li>Support direct Soura Unicode searching.</li>
+
+            <li>Build a multilingual vocabulary database.</li>
+
+            <li>Encourage community language contributions.</li>
+
+            <li>Support language learning and preservation.</li>
+
+          </ul>
+
+          <a href="register.html" class="btn btn-primary">
+            Join the Platform →
+          </a>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- CALL TO ACTION -->
+
+    <section class="container" id="contact">
+
+      <div class="cta">
+
+        <span class="eyebrow" style="color:#F9E8B7">
+          BE PART OF THE JOURNEY
+        </span>
+
+        <h2>Help Preserve Soura Language</h2>
+
+        <p>
+          Participate in building a digital resource
+          for Soura language knowledge and education.
+        </p>
+
+        <a href="register.html" class="btn">
+          Get Started →
+        </a>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+
+  <footer class="footer">
+
+    <div class="container">
+
+      <div class="footer-grid">
+
+        <div>
+
+          <h3>SOURA DICTIONARY</h3>
+
+          <p>
+            A digital platform for Soura language,
+            multilingual dictionary development
+            and cultural knowledge preservation.
+          </p>
+
+        </div>
+
+        <div>
+
+          <h3>Explore</h3>
+
+          <div class="footer-links">
+
+            <a href="#home">Home</a>
+            <a href="#dictionary">Dictionary</a>
+            <a href="#languages">Languages</a>
+            <a href="#about">About Us</a>
+
+          </div>
+
+        </div>
+
+        <div>
+
+          <h3>Account</h3>
+
+          <div class="footer-links">
+
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
+            <a href="profile.html">My Profile</a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+
+        © <span id="currentYear"></span>
+        Soura Dictionary. All rights reserved.
+
+      </div>
+
+    </div>
+
+  </footer>
+
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+
+    "use strict";
+
+    /* MOBILE NAVIGATION */
+
+    const menuToggle =
+      document.getElementById("menuToggle");
+
+    const navLinks =
+      document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+
+      const isOpen =
+        navLinks.classList.toggle("open");
+
+      menuToggle.setAttribute(
+        "aria-expanded",
+        String(isOpen)
+      );
+
+      menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation menu" :
+                 "Open navigation menu"
+      );
+
+      menuToggle.textContent = isOpen ? "✕" : "☰";
+
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+
+      link.addEventListener("click", () => {
+
+        navLinks.classList.remove("open");
+
+        menuToggle.setAttribute(
+          "aria-expanded",
+          "false"
+        );
+
+        menuToggle.textContent = "☰";
+
+      });
+
+    });
+
+
+    /* CURRENT YEAR */
+
+    document.getElementById("currentYear")
+      .textContent = new Date().getFullYear();
+
+
+    /* SEARCH LANGUAGE */
+
+    let selectedLanguage = "soura";
+
+    const searchInput =
+      document.getElementById("searchInput");
+
+    const searchHelp =
+      document.getElementById("searchHelp");
+
+    const searchMessage =
+      document.getElementById("searchMessage");
+
+    const languageButtons =
+      document.querySelectorAll(".language-tab");
+
+
+    const placeholders = {
+
+      soura: "Enter a Soura word...",
+
+      odia: "ଓଡ଼ିଆ ଶବ୍ଦ ଲେଖନ୍ତୁ...",
+
+      english: "Enter an English word..."
+
+    };
+
+
+    const helpText = {
+
+      soura:
+        "You can enter Soura Sompeng Unicode directly.",
+
+      odia:
+        "ଓଡ଼ିଆ ଲିପିରେ ଶବ୍ଦ ଖୋଜନ୍ତୁ।",
+
+      english:
+        "Enter an English word to search."
+
+    };
+
+
+    languageButtons.forEach(button => {
+
+      button.addEventListener("click", () => {
+
+        selectedLanguage =
+          button.dataset.language;
+
+        languageButtons.forEach(tab => {
+
+          tab.classList.toggle(
+            "active",
+            tab === button
+          );
+
+        });
+
+        searchInput.placeholder =
+          placeholders[selectedLanguage];
+
+        searchHelp.textContent =
+          helpText[selectedLanguage];
+
+        searchInput.value = "";
+
+        searchMessage.classList.remove("visible");
+
+        searchInput.focus();
+
+      });
+
+    });
+
+
+    /* DICTIONARY SEARCH INTERFACE */
+
+    document.getElementById("searchForm")
+      .addEventListener("submit", event => {
+
+        event.preventDefault();
+
+        const query = searchInput.value.trim();
+
+        if (!query) {
+
+          searchMessage.textContent =
+            "Please enter a word to search.";
+
+          searchMessage.classList.add("visible");
+
+          searchInput.focus();
+
+          return;
+
+        }
+
+        searchMessage.textContent =
+          "Search interface is ready. Your search for \"" +
+          query +
+          "\" in " +
+          selectedLanguage.toUpperCase() +
+          " is waiting for the Appwrite dictionary database connection.";
+
+        searchMessage.classList.add("visible");
+
+      });
+
+
+  </script>
+
+</body>
+</html>
